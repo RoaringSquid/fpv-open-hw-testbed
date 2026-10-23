@@ -3,3 +3,6 @@
 __pycache__/
 *.egg-info/
 .pytest_cache/
+# SKiDL writes these next to the importing script
+*.erc
+*.log

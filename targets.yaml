@@ -1,0 +1,50 @@
+# Upstream designs and firmware under test. Nothing here is vendored: each
+# repo is cloned at the pinned commit into .cache/targets/<name> by
+# scripts/fetch_targets.py. Bump a commit deliberately and re-run the suite.
+#
+# Licences bind derivatives: anything we publish that is a modified version of
+# a CERN-OHL-S design must itself be released under CERN-OHL-S with sources.
+
+hardware:
+  openfc-lite:
+    repo: https://github.com/incutec-hw/OpenFC-Lite
+    commit: 9dcb4c081408a8e2b4881be5cc6a7f0976764d75
+    licence: CERN-OHL-S-2.0
+    kicad: 10
+    project: hardware/OpenFC.kicad_pro
+    mount_pattern_mm: 30.5
+    firmware: {betaflight_target: OPENFC_LITE_RP2350B}
+    notes: RP2354B FC, BMI270 multi-source LGA-14 IMU footprint, analog OSD via PIO.
+  openesc-20x20:
+    repo: https://github.com/incutec-hw/OpenESC_20X20
+    commit: dba7828a01f42e33fbe03574baa23c97961fb8b7
+    licence: CERN-OHL-S-2.0
+    kicad: 9
+    project: hardware/4in1-mini.kicad_pro
+    mount_pattern_mm: 20.0
+    firmware: {am32_target: OPENESC_20_F421}
+    notes: 4x AT32F421, NSG2065Q gate drivers. Current rating not yet characterised upstream.
+  openesc-30x30:
+    repo: https://github.com/incutec-hw/OpenESC-30x30
+    commit: bf306934b5decc130ab1df6b653563ea16165e8e
+    licence: CERN-OHL-S-2.0
+    kicad: 9
+    project: hardware/4in1.kicad_pro
+    mount_pattern_mm: 30.5
+    firmware: {am32_target: OPENESC_30_F421}
+    notes: Upstream AGENTS.md records 8S TVS failures and a duty-dependent current-sense offset.
+
+firmware:
+  am32:
+    repo: https://github.com/am32-firmware/AM32
+    commit: a47e94c20c19e3b399b131d87499d2bc53b6ce3c
+    licence: GPL-3.0
+    toolchain: xpack-arm-none-eabi-gcc-10.3.1-2.3  # newer GCC fails -Werror on AT32 HAL
+  betaflight:
+    repo: https://github.com/betaflight/betaflight
+    commit: 4b1aed770d880c80138c4e811c1b2694d168f5cb
+    licence: GPL-3.0
+  betaflight-config:
+    repo: https://github.com/betaflight/config
+    commit: 4961818ca9b6c463b4371e2e95f3e44da60b41a0
+    licence: GPL-3.0

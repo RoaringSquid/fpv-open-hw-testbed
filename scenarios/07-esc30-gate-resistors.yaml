@@ -1,0 +1,20 @@
+id: esc30-gate-resistor-change
+target: openesc-30x30
+component: Gate resistors, all four channels
+tier: high
+description: >
+  Change every 15R gate resistor to 10R on the multi-instance ESC sheet and
+  sync the PCB. A faster gate edge is a legitimate tuning change that rule
+  checks cannot judge; they must simply stay clean.
+steps:
+  - set_fields_where: {file: ESC.kicad_sch, match_field: Value, match_value: 15R, field: MPN, value: 0201WMF100JTEE}
+  - set_fields_where: {file: ESC.kicad_sch, match_field: Value, match_value: 15R, field: Value, value: 10R}
+  - set_fields_where: {match_field: Value, match_value: 15R, field: MPN, value: 0201WMF100JTEE}
+  - set_fields_where: {match_field: Value, match_value: 15R, field: Value, value: 10R}
+expect:
+  erc_added: 0
+  drc_added: 0
+  bom_changed: {"*": [Value, MPN]}
+  pins_changed: 0
+human_review:
+  - Faster switching raises ringing and EMI; check on a scope with the dead time AM32 uses for this target (DEAD_TIME 60).

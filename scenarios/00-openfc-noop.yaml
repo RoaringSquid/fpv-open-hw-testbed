@@ -1,0 +1,7 @@
+id: openfc-noop
+target: openfc-lite
+component: none
+tier: control
+description: Copy the board and change nothing. Every check must match the pristine design exactly, which proves the comparison itself is stable.
+steps: []
+expect: {erc_added: 0, drc_added: 0, bom_changed: {}, pins_changed: 0}

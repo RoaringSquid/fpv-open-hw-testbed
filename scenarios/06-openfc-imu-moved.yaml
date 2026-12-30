@@ -1,0 +1,11 @@
+id: openfc-imu-misplaced
+target: openfc-lite
+component: IMU (U9) placement
+tier: negative-control
+description: Nudge the IMU 0.6 mm off its routed position. DRC must flag the now-misaligned tracks and pads.
+steps:
+  - move_footprint: {ref: U9, dx: 0.6, dy: 0}
+expect:
+  erc_added: 0
+  drc_added: {min: 1}
+  pins_changed: 0

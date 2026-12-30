@@ -1,0 +1,16 @@
+id: openfc-broken-spi-track
+target: openfc-lite
+component: IMU SPI clock routing
+tier: negative-control
+description: Delete one track segment of the IMU SPI clock. DRC must report the break as an unconnected item.
+steps:
+  - delete_segments: {net: "/IMU/SPI0.SCK", count: 1}
+expect:
+  erc_added: 0
+  drc_added: {min: 1, types: [unconnected_items]}
+  bom_changed: {}
+  pins_changed: 0
+notes: >
+  An earlier version cut a +3.3V segment and DRC reported nothing, because
+  the rail is also carried by a copper zone. Negative controls must target
+  nets that are routed only with tracks.

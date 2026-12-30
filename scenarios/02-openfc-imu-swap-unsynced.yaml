@@ -1,0 +1,13 @@
+id: openfc-imu-swap-unsynced
+target: openfc-lite
+component: IMU (U9)
+tier: negative-control
+description: >
+  The same IMU swap, but only in the schematic. DRC's schematic-parity check
+  must notice that the PCB footprint still says BMI270.
+steps:
+  - set_field: {ref: U9, field: Value, value: ICM-42688-P}
+expect:
+  erc_added: 0
+  drc_added: {min: 1}
+  pins_changed: 0

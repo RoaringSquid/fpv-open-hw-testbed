@@ -1,0 +1,25 @@
+id: openfc-imu-swap-icm42688
+target: openfc-lite
+component: IMU (U9)
+tier: high
+description: >
+  Swap the BMI270 for a TDK ICM-42688-P on the multi-source LGA-14 land
+  pattern, updating schematic and PCB fields together. Upstream says this
+  footprint is electrically safe for both families, so no new violation and
+  no netlist change are expected.
+steps:
+  - set_field: {ref: U9, field: Value, value: ICM-42688-P}
+  - set_field: {ref: U9, field: MPN, value: ICM-42688-P}
+  - set_field: {ref: U9, field: LCSC, value: TBD}
+  - set_footprint_field: {ref: U9, field: Value, value: ICM-42688-P}
+  - set_footprint_field: {ref: U9, field: MPN, value: ICM-42688-P}
+  - set_footprint_field: {ref: U9, field: LCSC, value: TBD}
+expect:
+  erc_added: 0
+  drc_added: 0
+  bom_changed: {U9: [Value, MPN, LCSC]}
+  pins_changed: 0
+human_review:
+  - Pad 9 is INT2 on BMI270 but CLKIN on ICM-42688-P; it dead-ends on the imu sheet, so the TDK part runs without clock sync.
+  - Betaflight gyro driver and orientation (gyro_1_sensor_align) must be checked for the new part.
+  - Fill in a real LCSC/MPN from the distributor before any BOM goes to a fab.

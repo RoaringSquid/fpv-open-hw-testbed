@@ -1,0 +1,19 @@
+id: esc30-shunt-value
+target: openesc-30x30
+component: Current-sense shunts (Rsense1/2)
+tier: high
+description: >
+  Raise the shunt from 0.2 mOhm to 0.5 mOhm for better low-current
+  resolution. Checks stay clean; the scale factor in firmware must change too.
+steps:
+  - set_fields_where: {file: 4in1.kicad_sch, match_field: Value, match_value: 0.2mR, field: Value, value: 0.5mR}
+  - set_fields_where: {match_field: Value, match_value: 0.2mR, field: Value, value: 0.5mR}
+expect:
+  erc_added: 0
+  drc_added: 0
+  bom_changed: {Rsense1: [Value], Rsense2: [Value]}
+  pins_changed: 0
+human_review:
+  - 2.5x the shunt dissipation at the same current; check the part's power rating.
+  - INA186A3 gain is fixed, so full-scale current drops 2.5x; update the firmware current scale.
+  - Upstream AM32 target OPENESC_30_F421 currently sets NO_CURRENT_SENSE, so the sensor is unused today.

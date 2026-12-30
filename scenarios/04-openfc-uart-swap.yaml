@@ -1,0 +1,17 @@
+id: openfc-uart1-txrx-swap
+target: openfc-lite
+component: RP2354B UART1 pins (U2)
+tier: high
+description: >
+  Swap UART1 TX and RX at the MCU sheet, as an agent might when remapping
+  pins. ERC cannot tell a crossed UART from a correct one, so ERC must stay
+  quiet. The netlist diff must show exactly two MCU pins changing net, and
+  DRC parity must flag that the PCB no longer matches the schematic.
+steps:
+  - swap_labels: {file: rp2350a.kicad_sch, a: UART1_TX, b: UART1_RX, kind: hierarchical_label}
+expect:
+  erc_added: {max: 2}
+  drc_added: {min: 1, types: [net_conflict]}
+  pins_changed: [U2.21, U2.22]
+human_review:
+  - Confirm the new GPIO is a valid UART TX/RX function on the RP2350 (alternate-function table), and update the Betaflight target resources to match.

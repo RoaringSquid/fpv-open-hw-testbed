@@ -1,0 +1,24 @@
+id: openfc-3v3-ldo-swap
+target: openfc-lite
+component: 3.3 V LDO (U7)
+tier: high
+description: >
+  Replace the LP5912-3.3 logic-rail LDO with a TLV75533P in the same 2x2 mm
+  WSON-6 package. Every rule check passes because only fields change. This
+  scenario exists to show that "all checks green" is not "correct": the
+  pinout and stability requirements live in the datasheet, not in ERC/DRC.
+steps:
+  - set_field: {ref: U7, field: Value, value: TLV75533PDRVR}
+  - set_field: {ref: U7, field: MPN, value: TLV75533PDRVR}
+  - set_field: {ref: U7, field: LCSC, value: TBD}
+  - set_footprint_field: {ref: U7, field: Value, value: TLV75533PDRVR}
+  - set_footprint_field: {ref: U7, field: MPN, value: TLV75533PDRVR}
+  - set_footprint_field: {ref: U7, field: LCSC, value: TBD}
+expect:
+  erc_added: 0
+  drc_added: 0
+  bom_changed: {U7: [Value, MPN, LCSC]}
+  pins_changed: 0
+human_review:
+  - Compare the LP5912 and TLV755P DRV pinouts pin by pin (PG on LP5912 pin 3). The symbol was not changed, so a pinout difference would be invisible to every check here.
+  - Check output-capacitor stability range, dropout at the 4.5 V input, and 3.3 V rail load (MCU, IMU IO, microSD, OSD).

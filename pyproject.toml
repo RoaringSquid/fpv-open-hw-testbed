@@ -1,0 +1,21 @@
+[project]
+name = "fpvtb"
+version = "0.1.0"
+description = "End-to-end software validation of changes to open-source FPV drone hardware"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["PyYAML>=6", "build123d==0.13.0", "skidl==3.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fpvtb", "fpvtb.kicad_py"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

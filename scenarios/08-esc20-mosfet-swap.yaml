@@ -1,0 +1,22 @@
+id: esc20-mosfet-swap
+target: openesc-20x20
+component: Power MOSFETs (DOY180N03T), all channels
+tier: medium
+description: >
+  Replace the 20x20 board's DOY180N03T MOSFETs with the SP40N01GHNK used on
+  the 30x30 board. Only fields change, so checks stay clean; whether the part
+  fits the land pattern and thermal budget is a human call.
+steps:
+  - set_fields_where: {file: ESC.kicad_sch, match_field: Value, match_value: DOY180N03T, field: MPN, value: SP40N01GHNK}
+  - set_fields_where: {file: ESC.kicad_sch, match_field: Value, match_value: DOY180N03T, field: LCSC, value: C22385416}
+  - set_fields_where: {file: ESC.kicad_sch, match_field: Value, match_value: DOY180N03T, field: Value, value: SP40N01GHNK}
+  - set_fields_where: {match_field: Value, match_value: DOY180N03T, field: MPN, value: SP40N01GHNK}
+  - set_fields_where: {match_field: Value, match_value: DOY180N03T, field: LCSC, value: C22385416}
+  - set_fields_where: {match_field: Value, match_value: DOY180N03T, field: Value, value: SP40N01GHNK}
+expect:
+  erc_added: 0
+  drc_added: 0
+  bom_changed: {"*": [Value, MPN, LCSC]}
+  pins_changed: 0
+human_review:
+  - Check the SP40N01GHNK package against the 20x20 footprint, and compare Vds rating, Rds(on) and gate charge with the NSG2065Q drive strength.
